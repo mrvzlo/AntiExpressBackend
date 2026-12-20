@@ -30,10 +30,8 @@ app.UseHttpsRedirection();
 app.UseCors("ReactFrontend");
 
 app.MapGet("/", () => Results.Ok("FakeStore API is running")).WithOpenApi();
-app.MapGet("/products", () =>
-{
-    return Product.GenerateList();
-})
-.WithOpenApi();
+app.MapGet("/products", (int page = 0, int count = 20) => Product.GenerateList(page, count)).WithOpenApi();
+app.MapGet("/products/{id}", (string id) => Product.Generate(id)).WithOpenApi();
+
 
 app.Run();

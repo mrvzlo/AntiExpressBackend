@@ -5,7 +5,7 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FakeStore.Api", "src\FakeStore.Api\FakeStore.Api.csproj", "{39A41AF1-C23C-4FAC-9CB3-D7C1FC6FF3B8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FakeStore.Api", "FakeStore.Api\FakeStore.Api.csproj", "{39A41AF1-C23C-4FAC-9CB3-D7C1FC6FF3B8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

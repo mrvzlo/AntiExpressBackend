@@ -4,8 +4,6 @@ namespace FakeStore.Api;
 
 public class NameGenerator
 {
-    private static readonly Random rand = new();
-
     private static readonly string[] TitleAdjWords = ["Silent", "Crimson", "Shadow", "Eternal", "Broken", "Hidden", "Last", "Golden", "Frozen", "Forgotten", "Distant", "Iron", "Whispering", "Burning", "Fallen", "Secret", "Wild", "Dark"];
     private static readonly string[] TitleNounWords = ["River", "Kingdom", "Garden", "Storm", "Echo", "Path", "Daughter", "Empire", "Sea", "Fire", "Night", "Dawn"];
     private static readonly string[] TechnoBrands = ["Apex", "Nova", "Zenith", "Orbit", "Pulse", "Vertex", "Lumen", "Titan", "Echo", "Nimbus", "Quark", "Helix"];
@@ -30,115 +28,116 @@ public class NameGenerator
 
     public static void SetName(Product product)
     {
+        var rand = new Random(Product.IdToInt(product.Id));
         switch (product.Category)
         {
             case ProductCategory.Phones:
-                product.Title = GeneratePhoneName();
+                product.Title = GeneratePhoneName(rand);
                 return;
             case ProductCategory.Books:
-                product.Title = GenerateBookName();
+                product.Title = GenerateBookName(rand);
                 return;
             case ProductCategory.Bags:
-                product.Title = GenerateBagName();
+                product.Title = GenerateBagName(rand);
                 return;
             case ProductCategory.Jewelry:
-                product.Title = GenerateJewelryName();
+                product.Title = GenerateJewelryName(rand);
                 return;
             case ProductCategory.Grocery:
-                product.Title = GenerateFoodName();
+                product.Title = GenerateFoodName(rand);
                 return;
             case ProductCategory.Toys:
-                product.Title = GenerateToyName();
+                product.Title = GenerateToyName(rand);
                 return;
             case ProductCategory.Furniture:
-                product.Title = GenerateFurnitureName();
+                product.Title = GenerateFurnitureName(rand);
                 return;
             case ProductCategory.Auto:
-                product.Title = GenerateCarName();
+                product.Title = GenerateCarName(rand);
                 return;
             case ProductCategory.Shoes:
-                product.Title = GenerateShoeName();
+                product.Title = GenerateShoeName(rand);
                 return;
         }
     }
 
-    public static string GenerateBookName()
+    public static string GenerateBookName(Random rand)
     {
-        var baseTitle = GetRandom(TitleAdjWords) + " " + GetRandom(TitleNounWords);
+        var baseTitle = GetRandom(rand, TitleAdjWords) + " " + GetRandom(rand, TitleNounWords);
         if (rand.Next(2) == 0)
-            baseTitle = GetRandom(TitleAdjWords) + " " + baseTitle;
+            baseTitle = GetRandom(rand, TitleAdjWords) + " " + baseTitle;
         if (rand.Next(2) == 0)
             baseTitle += " vol " + (rand.Next(10) + 1);
         return baseTitle;
     }
 
-    public static string GeneratePhoneName()
+    public static string GeneratePhoneName(Random rand)
     {
-        var baseTitle = GetRandom(TechnoBrands) + " " + GetRandom(Lines);
+        var baseTitle = GetRandom(rand, TechnoBrands) + " " + GetRandom(rand, Lines);
         if (rand.Next(2) == 0)
             baseTitle += " " + (rand.Next(20) + 5);
         if (rand.Next(2) == 0)
-            baseTitle += " " + GetRandom(Lines);
+            baseTitle += " " + GetRandom(rand, Lines);
         if (rand.Next(2) == 0)
-            baseTitle += " " + GetRandom(LineSuffixes);
+            baseTitle += " " + GetRandom(rand, LineSuffixes);
         baseTitle += " " + (rand.Next(99) + 1) * 10 + "GB";
         return baseTitle;
     }
 
-    public static string GenerateShoeName()
+    public static string GenerateShoeName(Random rand)
     {
-        var baseTitle = GetRandom(ShoeModels) + " " + GetRandom(ShoeStyles);
+        var baseTitle = GetRandom(rand, ShoeModels) + " " + GetRandom(rand, ShoeStyles);
         if (rand.Next(2) == 0)
-            baseTitle += " " + GetRandom(LineSuffixes);
+            baseTitle += " " + GetRandom(rand, LineSuffixes);
         return baseTitle;
     }
 
-    public static string GenerateBagName()
+    public static string GenerateBagName(Random rand)
     {
-        var baseTitle = $"{GetRandom(Materials)} {GetRandom(BagBrands)} {GetRandom(BagStyles)}";
+        var baseTitle = $"{GetRandom(rand, Materials)} {GetRandom(rand, BagBrands)} {GetRandom(rand, BagStyles)}";
         return baseTitle;
     }
 
-    public static string GenerateJewelryName()
+    public static string GenerateJewelryName(Random rand)
     {
-        var baseTitle = $"{GetRandom(Materials)}-{GetRandom(Materials)} {GetRandom(Jewelry)}";
+        var baseTitle = $"{GetRandom(rand, Materials)}-{GetRandom(rand, Materials)} {GetRandom(rand, Jewelry)}";
         return baseTitle;
     }
 
-    public static string GenerateFurnitureName()
+    public static string GenerateFurnitureName(Random rand)
     {
-        var baseTitle = GetRandom(Furniture);
+        var baseTitle = GetRandom(rand, Furniture);
         if (rand.Next(3) > 0)
-            baseTitle = GetRandom(Materials) + " " + baseTitle;
+            baseTitle = GetRandom(rand, Materials) + " " + baseTitle;
         if (rand.Next(5) > 0)
-            baseTitle = GetRandom(Styles) + " " + baseTitle;
+            baseTitle = GetRandom(rand, Styles) + " " + baseTitle;
         return baseTitle;
     }
 
-    public static string GenerateCarName()
+    public static string GenerateCarName(Random rand)
     {
         var baseTitle = rand.Next(200) + 1900 + "";
         if (rand.Next(3) > 0)
-            baseTitle += " " + GetRandom(CarTrims);
+            baseTitle += " " + GetRandom(rand, CarTrims);
         if (rand.Next(5) > 0)
-            baseTitle += " " + GetRandom(CarModel);
-        baseTitle += " " + GetRandom(Cars);
+            baseTitle += " " + GetRandom(rand, CarModel);
+        baseTitle += " " + GetRandom(rand, Cars);
         return baseTitle;
     }
 
-    public static string GenerateToyName()
+    public static string GenerateToyName(Random rand)
     {
-        var baseTitle = $"{GetRandom(Materials)} {GetRandom(Toys)}";
+        var baseTitle = $"{GetRandom(rand, Materials)} {GetRandom(rand, Toys)}";
         return baseTitle;
     }
 
-    public static string GenerateFoodName()
+    public static string GenerateFoodName(Random rand)
     {
-        var baseTitle = $"{GetRandom(Descriptors)} {GetRandom(Dishes)} with {GetRandom(Ingredients)}";
+        var baseTitle = $"{GetRandom(rand, Descriptors)} {GetRandom(rand, Dishes)} with {GetRandom(rand, Ingredients)}";
         if (rand.Next(3) == 0)
-            baseTitle = $"{GetRandom(Cuisines)} " + baseTitle;
+            baseTitle = $"{GetRandom(rand, Cuisines)} " + baseTitle;
         return baseTitle;
     }
 
-    private static string GetRandom(string[] list) => list[rand.Next(list.Length)];
+    private static string GetRandom(Random rand, string[] list) => list[rand.Next(list.Length)];
 }
