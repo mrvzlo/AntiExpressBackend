@@ -9,10 +9,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("ReactFrontend", policy =>
     {
-        policy
-            .WithOrigins("http://localhost:5173")
-            .AllowAnyHeader()
-            .AllowAnyMethod();
+        policy.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod();
     });
 });
 
@@ -32,11 +29,11 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseCors("ReactFrontend");
 
+app.MapGet("/", () => Results.Ok("FakeStore API is running")).WithOpenApi();
 app.MapGet("/products", () =>
 {
     return Product.GenerateList();
 })
-.WithName("GetWeatherForecast")
 .WithOpenApi();
 
 app.Run();
