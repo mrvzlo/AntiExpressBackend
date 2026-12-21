@@ -43,7 +43,7 @@ public class Product
             .RuleFor(x => x.Title, f => f.Commerce.ProductName())
             .RuleFor(x => x.Description, f => f.Commerce.ProductDescription())
             .RuleFor(x => x.Price, f => f.Random.Double(3, 1000))
-            .RuleFor(x => x.Rating, f => f.Random.Double(1, 5))
+            .RuleFor(x => x.Rating, f => f.Random.Double(3, 5))
             .RuleFor(x => x.Sold, f => f.Random.Int(100, 100000))
             .RuleFor(x => x.Sale, f => f.Random.Double(0, 1))
             .RuleFor(x => x.Vat, f => f.Random.Double(0, 10))

@@ -4,7 +4,7 @@ public enum ProductCategory
 {
     Toys = 0,
     Auto = 1,
-    Clothes = 2,
+    Clothes = 2, //
     Bags = 3,
     Books = 4,
     Furniture = 5,
