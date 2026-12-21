@@ -31,6 +31,8 @@ app.UseCors("ReactFrontend");
 
 app.MapGet("/", () => Results.Ok("FakeStore API is running")).WithOpenApi();
 app.MapGet("/products", (int page = 0, int count = 20) => Product.GenerateList(page, count)).WithOpenApi();
+app.MapGet("/products/{id}/related", (string id) => Product.GenerateList(0, 6)).WithOpenApi();
+app.MapGet("/products/{id}/reviews", (string id) => Review.GenerateList(id)).WithOpenApi();
 app.MapGet("/products/{id}", (string id) => Product.Generate(id)).WithOpenApi();
 
 

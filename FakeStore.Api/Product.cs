@@ -31,12 +31,16 @@ public class Product
 
     public static List<Product> GenerateList(int page = 0, int count = 20)
     {
-        var list = ConfigureFaker(page).Generate(count);
-        list.ForEach(NameGenerator.SetName);
+        var list = new List<Product>();
+        for (var i = 0; i < count; i++)
+        {
+            var faker = $"{DateTime.Now.Millisecond}{page:D3}{i:D3}";
+            list.Add(Generate(faker));
+        }
         return list;
     }
 
-    public static Faker<Product> ConfigureFaker(int seed) =>
+    private static Faker<Product> ConfigureFaker(int seed) =>
         new AutoFaker<Product>()
             .UseSeed(seed)
             .RuleFor(x => x.Id, f => f.Commerce.Ean13())

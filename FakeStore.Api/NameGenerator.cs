@@ -166,7 +166,7 @@ public class NameGenerator
 
     private static readonly string[] Sports = ["Soccer", "Basketball", "Tennis", "Baseball", "Football", "Hockey", "Golf", "Running", "Cycling", "Swimming", "Volleyball", "Boxing"];
 
-    private static readonly string[] SportItem = ["Ball", "Jersey", "Shorts", "Cleats", "Gloves", "Helmet", "Racket", "Bat", "Stick", "Pads", "Net", "Cones", "Water Bottle", "Backpack", "Wristbands", "Training Kit"];
+    private static readonly string[] SportItem = ["Ball", "Jersey", "Cleats", "Gloves", "Helmet", "Racket", "Bat", "Stick", "Pads", "Net", "Cones", "Water Bottle", "Backpack", "Wristbands", "Training Kit"];
 
     private static string GenerateSportName(Random rand) => $"{GetRandom(rand, Sports)} {GetRandom(rand, SportItem)}";
 
